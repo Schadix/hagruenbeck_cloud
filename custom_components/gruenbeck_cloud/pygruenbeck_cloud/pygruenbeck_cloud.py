@@ -489,7 +489,7 @@ class PyGruenbeckCloud:
         for device in response:
             if "soft" in str(device.get("series", "")):
                 try:
-                    devices.append(Device.from_dict(device))  # type: ignore[attr-defined]  # noqa: E501  # pylint: disable=no-member
+                    devices.append(Device.from_dict(device))  # type: ignore[attr-defined]
                 except (KeyError, TypeError, ValueError) as err:
                     # Local patch: name the fields the API sent, so a further API
                     # change can be fixed from the log (keys only, no values).
@@ -684,7 +684,7 @@ class PyGruenbeckCloud:
 
         # Create JSON Object with changed data
         json_data = {}
-        for key in changed_data.keys():
+        for key in changed_data:
             json_data[key] = parameter_json_dict[key]
 
         token = await self._get_web_access_token()
@@ -873,7 +873,7 @@ class PyGruenbeckCloud:
             use_cookies=use_cookies,
         )
 
-        # Sometimes we get an emtpy string and sometimes a JSON response
+        # Sometimes we get an empty string and sometimes a JSON response
         if isinstance(response, dict):
             self.device.update_from_http_response(data=response)
 
@@ -1174,7 +1174,7 @@ class PyGruenbeckCloud:
             msg = f"Incorrect response from {url}"
             raise PyGruenbeckCloudResponseError(msg)
 
-        return response["connectionId"]  # type: ignore[no-any-return]
+        return response["connectionId"]
 
     async def _get_web_access_token(self) -> str:
         """Get current WebSocket token."""

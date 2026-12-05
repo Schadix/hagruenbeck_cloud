@@ -23,7 +23,6 @@ from .const import (
 )
 from .exceptions import PyGruenbeckCloudError
 
-
 _FRACTION = re.compile(r"(\.\d{6})\d+")
 
 
@@ -1229,9 +1228,7 @@ class Device:
         metadata=json_config(
             # Local patch: encode back to "+01:00" so update_from_dict can decode it.
             encoder=lambda value: (
-                None
-                if value is None
-                else datetime.datetime.now(value).strftime("%z")
+                None if value is None else datetime.datetime.now(value).strftime("%z")
             ),
             decoder=lambda value: datetime.datetime.strptime(value, "%z").tzinfo,
         ),
@@ -1291,7 +1288,7 @@ class Device:
 
     def update_from_dict(self, data: dict) -> "Device":
         """Update current object from json dict."""
-        return self.from_dict(self.to_dict() | data)  # type: ignore[attr-defined,no-any-return]  # noqa: E501  # pylint: disable=no-member
+        return self.from_dict(self.to_dict() | data)  # type: ignore[attr-defined]  # noqa: E501  # pylint: disable=no-member
 
     def update_from_http_response(self, data: dict[str, Any]) -> "Device":
         """Update current object from HTTP response."""
@@ -1309,7 +1306,7 @@ class Device:
 
         # Parse Message Data
         if data.get("type") == API_WS_RESPONSE_TYPE_DATA:
-            if not data.get("target") in API_WS_RESPONSE_TYPE_DATA_TARGETS:
+            if data.get("target") not in API_WS_RESPONSE_TYPE_DATA_TARGETS:
                 self.logger.debug(
                     "Got unknown target '%s' in response: %s", data.get("target"), data
                 )
