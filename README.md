@@ -5,12 +5,36 @@
 </p>
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![GitHub release](https://img.shields.io/github/release/p0l0/hagruenbeck_cloud)](https://github.com/p0l0/hagruenbeck_cloud/releases)
-![Build Pipeline](https://img.shields.io/github/actions/workflow/status/p0l0/hagruenbeck_cloud/validate.yaml)
+[![GitHub release](https://img.shields.io/github/release/Schadix/hagruenbeck_cloud)](https://github.com/Schadix/hagruenbeck_cloud/releases)
+![Build Pipeline](https://img.shields.io/github/actions/workflow/status/Schadix/hagruenbeck_cloud/validate.yaml)
 ![License](https://img.shields.io/github/license/p0l0/hagruenbeck_cloud)
 
 ![Project maintenance](https://img.shields.io/badge/maintainer-%40p0l0-blue.svg)
 [![BuyMeCoffee](https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg)](https://www.buymeacoffee.com/p0l0)
+
+> [!NOTE]
+> **This is a fork of [p0l0/hagruenbeck_cloud](https://github.com/p0l0/hagruenbeck_cloud)** that keeps the integration
+> working with the Grünbeck Cloud API as it behaves since November 2026. Upstream has had no release since 1.0.5
+> (July 2025). All credit for the integration and the library goes to [@p0l0](https://github.com/p0l0); both are MIT
+> licensed.
+>
+> Fixed in this fork (version 1.0.5.1):
+>
+> - [p0l0/hagruenbeck_cloud#283](https://github.com/p0l0/hagruenbeck_cloud/issues/283): timestamps without fraction
+>   digits (`time data '2026-11-11T02:56:00' does not match format '%Y-%m-%dT%H:%M:%S.%f'`).
+> - [p0l0/hagruenbeck_cloud#284](https://github.com/p0l0/hagruenbeck_cloud/issues/284): setup fails with
+>   `KeyError: 'has_error'` because the API no longer sends `hasError` (softliQ:SD18). It is now derived from the
+>   unresolved errors.
+> - Realtime updates failed with a marshmallow `ValidationError` or `TypeError` as soon as the device reported
+>   errors, salt or water usage, or a time zone.
+> - When a device cannot be parsed, the log names the fields the API sent (names only, no values).
+>
+> The library [pygruenbeck_cloud](https://github.com/p0l0/pygruenbeck_cloud) 1.3.3 is vendored into
+> `custom_components/gruenbeck_cloud/pygruenbeck_cloud/` with these fixes, so the integration no longer installs it
+> from PyPI. Tested with a softliQ:SD18 on Home Assistant 2026.11.1.
+>
+> **Install with HACS:** HACS → ⋮ → Custom repositories → `https://github.com/Schadix/hagruenbeck_cloud`, category
+> Integration. If the upstream version is installed, remove it from HACS first; your config entry and entities stay.
 
 Custom Component to integrate Grünbeck Cloud based Water softeners into [Home Assistant](https://www.home-assistant.io/).
 
