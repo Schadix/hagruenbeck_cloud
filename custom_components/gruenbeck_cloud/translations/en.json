@@ -387,7 +387,7 @@
       "description": "Changes the setting for the water softener.",
       "fields": {
         "parameter": {
-          "description": "The name of the parameter, check https://github.com/p0l0/pygruenbeck_cloud?tab=readme-ov-file#available-configuration-parameter for available parameter",
+          "description": "The name of the parameter, see \"Available configuration parameter\" in the pygruenbeck_cloud README for available parameters",
           "name": "Parameter name"
         },
         "value": {
