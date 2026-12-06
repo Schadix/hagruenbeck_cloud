@@ -6,8 +6,6 @@ from dataclasses import dataclass
 import datetime
 import logging
 
-from pygruenbeck_cloud.models import Device
-
 from homeassistant import config_entries
 from homeassistant.components.time import TimeEntity, TimeEntityDescription
 from homeassistant.const import EntityCategory
@@ -17,6 +15,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN
 from .coordinator import GruenbeckCloudCoordinator
 from .models import GruenbeckCloudEntity
+from .pygruenbeck_cloud.models import Device
 
 _LOGGER = logging.getLogger(__name__)
 

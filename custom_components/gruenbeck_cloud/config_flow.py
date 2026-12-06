@@ -4,8 +4,6 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from pygruenbeck_cloud import PyGruenbeckCloud
-from pygruenbeck_cloud.models import Device
 import voluptuous as vol
 
 from homeassistant import config_entries
@@ -19,6 +17,8 @@ from homeassistant.helpers.selector import (
 )
 
 from .const import CONF_DEVICE_ID, DOMAIN
+from .pygruenbeck_cloud import PyGruenbeckCloud
+from .pygruenbeck_cloud.models import Device
 
 _LOGGER = logging.getLogger(__name__)
 

@@ -4,16 +4,6 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from pygruenbeck_cloud import PyGruenbeckCloud
-from pygruenbeck_cloud.exceptions import (
-    PyGruenbeckCloudConnectionClosedError,
-    PyGruenbeckCloudConnectionError,
-    PyGruenbeckCloudError,
-    PyGruenbeckCloudResponseStatusError,
-    PyGruenbeckCloudUpdateParameterError,
-)
-from pygruenbeck_cloud.models import Device
-
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME, EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import (
@@ -34,6 +24,15 @@ from .const import (
     SERVICE_PARAM_VALUE,
     UPDATE_INTERVAL,
 )
+from .pygruenbeck_cloud import PyGruenbeckCloud
+from .pygruenbeck_cloud.exceptions import (
+    PyGruenbeckCloudConnectionClosedError,
+    PyGruenbeckCloudConnectionError,
+    PyGruenbeckCloudError,
+    PyGruenbeckCloudResponseStatusError,
+    PyGruenbeckCloudUpdateParameterError,
+)
+from .pygruenbeck_cloud.models import Device
 
 _LOGGER = logging.getLogger(__name__)
 
